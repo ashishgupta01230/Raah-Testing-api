@@ -186,6 +186,36 @@ namespace Binsera.Core.Members.Domain
             AddDomainEvent(new ImageUploadedConfirmationDomainEvent(profileImageId, "ProfileImage", this.Id));
             //AddDomainEvent(new MemberProfileImageUpdatedDomainEvent(this.Id, this.MemberGraphId, ProfileImage));
         }
+        public void SetActiveStatus(bool active)
+        {
+            Active = active;
+        }
+
+        public void UpdateName(string fullName)
+        {
+            var normalized = Regex.Replace((fullName ?? "").Trim(), @"\s+", " ");
+            var separator = normalized.IndexOf(' ');
+            if (separator < 0)
+            {
+                FName = normalized;
+                LName = "";
+                return;
+            }
+
+            FName = normalized[..separator];
+            LName = normalized[(separator + 1)..];
+        }
+
+        public void UpdateMobile(string mobile)
+        {
+            Mobile = mobile ?? "";
+        }
+
+        public void UpdateEmail(string email)
+        {
+            EmailID = email ?? "";
+        }
+
         public void UpdateProfile(PersonInfoModel model)
         {
             Title = model.Title ?? "";

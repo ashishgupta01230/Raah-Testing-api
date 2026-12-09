@@ -6,24 +6,24 @@
 
 Build strictly in this order. A module may reference only modules **above** it in the list.
 
-| # | File | Module | Part | Depends on |
-|---|---|---|---|---|
-| 00 | `00_Execution_Plan.md` | Foundation (shared) | A | — |
-| 01 | `01_M1_Member_Profile.md` | M1 — Member Profile | B | Foundation (registration, auth, statuses, config, audit) |
-| 02 | `02_M2_Route_Management.md` | M2 — Route Management | B | M1, Foundation |
-| 03 | `03_M3_Matching_Engine.md` | M3 — Matching Engine | C | M2 |
-| 04 | `04_M4_Lead_Management.md` | M4 — Lead Management | C | M3 |
-| 05 | `05_M5_Connection_Management.md` | M5 — Connection Management | C | M4 |
-| 06 | `06_M6_InApp_Chat.md` | M6 — In-App Chat | C | M5 |
-| 07 | `07_M7_Rating_Feedback.md` | M7 — Rating & Feedback | C | M5 |
-| 08 | `08_M8_Safety_Block_Report.md` | M8 — Safety: Block & Report | C | M4, M5 |
-| 09 | `09_M9_Notifications.md` | M9 — Notifications | C | M4, M5, M6, M7, M8 |
-| 10 | `10_M10_Member_Management.md` | M10 — Member Management & Verification | D | M1, M2 |
-| 11 | `11_M11_Route_Lead_Monitoring.md` | M11 — Route & Lead Monitoring | D | M2, M3, M4, M5 |
-| 12 | `12_M12_Safety_Reports_Blocked.md` | M12 — Safety, Reports & Blocked Users | D | M8, M10 |
-| 13 | `13_M13_Matching_Config_Settings.md` | M13 — Matching Config & Platform Settings | D | Foundation config, M3 |
-| 14 | `14_M14_Dashboards.md` | M14 — Dashboards | E | All above |
-| 15 | `15_M15_Reports_Catalogue.md` | M15 — Reports Catalogue | E | All above |
+| #   | File                                 | Module                                    | Part | Depends on                                               |
+| --- | ------------------------------------ | ----------------------------------------- | ---- | -------------------------------------------------------- |
+| 00  | `00_Execution_Plan.md`               | Foundation (shared)                       | A    | —                                                        |
+| 01  | `01_M1_Member_Profile.md`            | M1 — Member Profile                       | B    | Foundation (registration, auth, statuses, config, audit) |
+| 02  | `02_M2_Route_Management.md`          | M2 — Route Management                     | B    | M1, Foundation                                           |
+| 03  | `03_M3_Matching_Engine.md`           | M3 — Matching Engine                      | C    | M2                                                       |
+| 04  | `04_M4_Lead_Management.md`           | M4 — Lead Management                      | C    | M3                                                       |
+| 05  | `05_M5_Connection_Management.md`     | M5 — Connection Management                | C    | M4                                                       |
+| 06  | `06_M6_InApp_Chat.md`                | M6 — In-App Chat                          | C    | M5                                                       |
+| 07  | `07_M7_Rating_Feedback.md`           | M7 — Rating & Feedback                    | C    | M5                                                       |
+| 08  | `08_M8_Safety_Block_Report.md`       | M8 — Safety: Block & Report               | C    | M4, M5                                                   |
+| 09  | `09_M9_Notifications.md`             | M9 — Notifications                        | C    | M4, M5, M6, M7, M8                                       |
+| 10  | `10_M10_Member_Management.md`        | M10 — Member Management & Verification    | D    | M1, M2                                                   |
+| 11  | `11_M11_Route_Lead_Monitoring.md`    | M11 — Route & Lead Monitoring             | D    | M2, M3, M4, M5                                           |
+| 12  | `12_M12_Safety_Reports_Blocked.md`   | M12 — Safety, Reports & Blocked Users     | D    | M8, M10                                                  |
+| 13  | `13_M13_Matching_Config_Settings.md` | M13 — Matching Config & Platform Settings | D    | Foundation config, M3                                    |
+| 14  | `14_M14_Dashboards.md`               | M14 — Dashboards                          | E    | All above                                                |
+| 15  | `15_M15_Reports_Catalogue.md`        | M15 — Reports Catalogue                   | E    | All above                                                |
 
 ## Build Phases
 
@@ -39,53 +39,53 @@ These are the cross-cutting items every module file assumes already exist. Full 
 
 ### Configuration Settings (CFG-1 … CFG-32)
 
-| ID | Setting | Default | Allowed range (M13) |
-|---|---|---|---|
-| CFG-1 | Departure time tolerance (minutes) | 30 | 0–120 |
-| CFG-2 | Maximum points per leg (incl. Start/End) | 5 | 3–10 |
-| CFG-3 | Minimum points per leg | 2 | fixed at 2 |
-| CFG-4 | Minimum shared points for a Useful Segment | 2 | 2–CFG-2 |
-| CFG-5 | Pending request expiry (days) | 30 | 1–365 |
-| CFG-6 | Maximum pending outgoing requests per member | 10 | 1–100 |
-| CFG-7 | Maximum leads shown per list | 20 | 5–100 |
-| CFG-8 | Session idle timeout (minutes) | 30 | 5–240 |
-| CFG-9 | Maximum failed login attempts | 5 | 3–10 |
-| CFG-10 | Account lock duration (minutes) | 15 | 1–1440 |
-| CFG-11 | Verification / reset link validity (hours) | 24 | 1–168 |
-| CFG-12 | Gender filter enabled | Yes | Yes/No |
-| CFG-13 | Rating enabled | Yes | Yes/No |
-| CFG-14 | Rating comment moderation | Yes | Yes/No |
-| CFG-15 | Reports against one member that trigger an alert | 3 | 1–20 |
-| CFG-16 | Notification channels | In-app + Email | In-app always on |
-| CFG-17 | Cool-off after a rejected request (days) | 7 | 0–90 |
-| CFG-18 | Days of week counted as travel days | Mon–Sun | any subset ≥1 |
-| CFG-19 | Return leg mandatory | No | Yes/No |
-| CFG-20 | Leg filter enabled | Yes | Yes/No |
-| CFG-21 | Vehicle types offered to a Raahi | Bike, Car | — |
-| CFG-22 | Text match threshold (%) | 70 | 50–100 |
-| CFG-23 | Verification email resend cooldown (seconds) | 60 | 10–600 |
-| CFG-24 | Maximum profile photo size (MB) | 5 | 1–10 |
-| CFG-25 | Request message text | Hello, I want to connect with you | 1–150 chars, no links/10-digit runs |
-| CFG-26 | Maximum chat message length (characters) | 1000 | 100–5000 |
-| CFG-27 | Maximum rating comment length (characters) | 300 | 50–1000 |
-| CFG-28 | Minimum ratings before average shows | 3 | 1–20 |
-| CFG-29 | Request expiry reminder (days before) | 5 | 1–CFG-5−1 |
-| CFG-30 | Unread chat email delay (hours) | 12 | 1–72 |
-| CFG-31 | Daily digest send time | 07:00 | any time |
-| CFG-32 | Safety report overdue after (days) | 3 | 1–30 |
+| ID     | Setting                                          | Default                           | Allowed range (M13)                 |
+| ------ | ------------------------------------------------ | --------------------------------- | ----------------------------------- | --- |
+| CFG-1  | Departure time tolerance (minutes)               | 30                                | 0–120                               |
+| CFG-2  | Maximum points per leg (incl. Start/End)         | 5                                 | 3–10                                | +/  |
+| CFG-3  | Minimum points per leg                           | 2                                 | fixed at 2                          |
+| CFG-4  | Minimum shared points for a Useful Segment       | 2                                 | 2–CFG-2                             |
+| CFG-5  | Pending request expiry (days)                    | 30                                | 1–365                               |
+| CFG-6  | Maximum pending outgoing requests per member     | 10                                | 1–100                               |
+| CFG-7  | Maximum leads shown per list                     | 20                                | 5–100                               |
+| CFG-8  | Session idle timeout (minutes)                   | 30                                | 5–240                               |
+| CFG-9  | Maximum failed login attempts                    | 5                                 | 3–10                                |
+| CFG-10 | Account lock duration (minutes)                  | 15                                | 1–1440                              |
+| CFG-11 | Verification / reset link validity (hours)       | 24                                | 1–168                               |
+| CFG-12 | Gender filter enabled                            | Yes                               | Yes/No                              |
+| CFG-13 | Rating enabled                                   | Yes                               | Yes/No                              |
+| CFG-14 | Rating comment moderation                        | Yes                               | Yes/No                              |
+| CFG-15 | Reports against one member that trigger an alert | 3                                 | 1–20                                |
+| CFG-16 | Notification channels                            | In-app + Email                    | In-app always on                    |
+| CFG-17 | Cool-off after a rejected request (days)         | 7                                 | 0–90                                |
+| CFG-18 | Days of week counted as travel days              | Mon–Sun                           | any subset ≥1                       |
+| CFG-19 | Return leg mandatory                             | No                                | Yes/No                              |
+| CFG-20 | Leg filter enabled                               | Yes                               | Yes/No                              |
+| CFG-21 | Vehicle types offered to a Raahi                 | Bike, Car                         | —                                   |
+| CFG-22 | Text match threshold (%)                         | 70                                | 50–100                              |
+| CFG-23 | Verification email resend cooldown (seconds)     | 60                                | 10–600                              |
+| CFG-24 | Maximum profile photo size (MB)                  | 5                                 | 1–10                                |
+| CFG-25 | Request message text                             | Hello, I want to connect with you | 1–150 chars, no links/10-digit runs |
+| CFG-26 | Maximum chat message length (characters)         | 1000                              | 100–5000                            |
+| CFG-27 | Maximum rating comment length (characters)       | 300                               | 50–1000                             |
+| CFG-28 | Minimum ratings before average shows             | 3                                 | 1–20                                |
+| CFG-29 | Request expiry reminder (days before)            | 5                                 | 1–CFG-5−1                           |
+| CFG-30 | Unread chat email delay (hours)                  | 12                                | 1–72                                |
+| CFG-31 | Daily digest send time                           | 07:00                             | any time                            |
+| CFG-32 | Safety report overdue after (days)               | 3                                 | 1–30                                |
 
 Rules: BR-6.1 (every change logged), BR-6.2 (lowering CFG-2 does not invalidate existing routes), BR-6.3 (CFG-1/CFG-4 changes apply to new leads only).
 
 ### Record Numbering (Section 7)
 
-| Record | Format | Example |
-|---|---|---|
-| Member | `MBR-{nnnnnn}` | MBR-000231 |
-| Route | `RTE-{nnnnnn}` | RTE-000418 |
-| Lead | `LED-{nnnnnnn}` | LED-0004521 |
-| Connection Request / Connection | `CON-{nnnnnn}` | CON-000087 |
-| Rating | `RAT-{nnnnnn}` | RAT-000042 |
-| Safety Report | `SAF-{nnnnnn}` | SAF-000009 |
+| Record                          | Format          | Example     |
+| ------------------------------- | --------------- | ----------- |
+| Member                          | `MBR-{nnnnnn}`  | MBR-000231  |
+| Route                           | `RTE-{nnnnnn}`  | RTE-000418  |
+| Lead                            | `LED-{nnnnnnn}` | LED-0004521 |
+| Connection Request / Connection | `CON-{nnnnnn}`  | CON-000087  |
+| Rating                          | `RAT-{nnnnnn}`  | RAT-000042  |
+| Safety Report                   | `SAF-{nnnnnn}`  | SAF-000009  |
 
 BR-7.1 generated on first save; BR-7.2 never reused; BR-7.3 request and connection share one CON number; BR-7.4 no yearly reset.
 
