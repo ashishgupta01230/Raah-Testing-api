@@ -35,6 +35,8 @@ builder.Services.AddNeo4j(options =>
 });
 builder.Services.AddScoped<ClientAwareSessionProvider>();
 builder.Services.AddHostedService<OutboxPublisher>();
+builder.Services.AddHostedService<MatchingQueueProcessor>();
+builder.Services.AddHostedService<ConnectionExpiryJob>();
 builder.Host.AddLogger();
 var app = builder.Build();
 
